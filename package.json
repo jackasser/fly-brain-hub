@@ -6,6 +6,11 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "dev:three": "cd src/three-hub && astro dev --background",
+    "build:three": "astro build --root src/three-hub",
+    "preview:three": "cd src/three-hub && astro preview --port 4326",
+    "test:three:dist": "vitest run --config vitest.three.config.ts",
+    "test:three:e2e": "playwright test --config playwright.three.config.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

@@ -1,0 +1,119 @@
+{
+  "bruno": {
+    "likes": 6993,
+    "postedAt": "2025-12-09T11:58:39.000Z",
+    "observedAt": "2026-09-28T12:16:09.048Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1998361646939689235&token=4ue1dlhmoj8",
+    "post": "https://x.com/bruno_simon/status/1998361646939689235",
+    "author": "Bruno Simon",
+    "handle": "bruno_simon"
+  },
+  "summer": {
+    "likes": 4020,
+    "postedAt": "2023-01-16T13:52:17.000Z",
+    "observedAt": "2026-09-28T12:16:09.329Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1614983883866390530&token=3wxmdgy41ur",
+    "post": "https://x.com/vlucendo/status/1614983883866390530",
+    "author": "vicente lucendo",
+    "handle": "vlucendo"
+  },
+  "clearwater": {
+    "likes": 3021,
+    "postedAt": "2026-09-23T15:45:15.000Z",
+    "observedAt": "2026-09-28T12:16:09.517Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2102786378282987591&token=53i3jbe96r7",
+    "post": "https://x.com/Aurelien_Gz/status/2102786378282987591",
+    "author": "Aurelien",
+    "handle": "Aurelien_Gz"
+  },
+  "arkenfall": {
+    "likes": 658,
+    "postedAt": "2026-09-23T18:55:55.000Z",
+    "observedAt": "2026-09-28T12:16:09.680Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2102834362530079093&token=53i8yon9ago",
+    "post": "https://x.com/LexnLin/status/2102834362530079093",
+    "author": "Leon Lin",
+    "handle": "LexnLin"
+  },
+  "hop-earth": {
+    "likes": 45074,
+    "postedAt": "2026-08-03T04:50:21.000Z",
+    "observedAt": "2026-09-28T12:16:09.860Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2084139787447857637&token=51vinn93jl3",
+    "post": "https://x.com/DVLPLONDON/status/2084139787447857637",
+    "author": "DVLP",
+    "handle": "DVLPLONDON"
+  },
+  "infinite-craft": {
+    "likes": 38491,
+    "postedAt": "2024-01-31T15:32:02.000Z",
+    "observedAt": "2026-09-28T12:16:10.021Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1752716375255101440&token=48ybjvd644k",
+    "post": "https://x.com/nealagarwal/status/1752716375255101440",
+    "author": "Neal Agarwal",
+    "handle": "nealagarwal"
+  },
+  "townscaper": {
+    "likes": 20267,
+    "postedAt": "2021-12-01T15:01:05.000Z",
+    "observedAt": "2026-09-28T12:16:10.305Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1466059785703460870&token=3jxrgebbnh3",
+    "post": "https://x.com/OskSta/status/1466059785703460870",
+    "author": "Oskar Stålberg",
+    "handle": "OskSta"
+  },
+  "slow-roads": {
+    "likes": 10218,
+    "postedAt": "2022-10-22T15:59:18.000Z",
+    "observedAt": "2026-09-28T13:32:01.138Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1583850492463296517&token=3u7t9qnwuxb",
+    "post": "https://x.com/anslogen/status/1583850492463296517",
+    "author": "anslo",
+    "handle": "anslogen"
+  },
+  "token-town": {
+    "likes": 1896,
+    "postedAt": "2026-09-17T17:04:34.000Z",
+    "observedAt": "2026-09-28T13:32:33.170Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2100632011572727818&token=53bbvsxlq1l",
+    "post": "https://x.com/RyanSael/status/2100632011572727818",
+    "author": "Ryan Sael",
+    "handle": "RyanSael"
+  },
+  "size-of-life": {
+    "likes": 50529,
+    "postedAt": "2025-12-10T15:57:14.000Z",
+    "observedAt": "2026-09-28T13:32:01.220Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=1998784077802164335&token=4ufd5ixl5oa",
+    "post": "https://x.com/nealagarwal/status/1998784077802164335",
+    "author": "Neal Agarwal",
+    "handle": "nealagarwal"
+  },
+  "wiki-spy": {
+    "likes": 754,
+    "postedAt": "2026-06-21T15:28:45.000Z",
+    "observedAt": "2026-09-28T13:32:01.141Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2068717768166273297&token=50j2gtxmbu",
+    "post": "https://x.com/nealagarwal/status/2068717768166273297",
+    "author": "Neal Agarwal",
+    "handle": "nealagarwal"
+  },
+  "unusual-suspects": {
+    "likes": 34414,
+    "postedAt": "2026-09-02T15:00:42.000Z",
+    "observedAt": "2026-09-28T13:32:01.224Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2095165021244342649&token=52u5kxhnc7i",
+    "post": "https://x.com/nealagarwal/status/2095165021244342649",
+    "author": "Neal Agarwal",
+    "handle": "nealagarwal"
+  },
+  "design-iphone": {
+    "likes": 9568,
+    "postedAt": "2026-09-08T17:13:20.000Z",
+    "observedAt": "2026-09-28T13:32:01.232Z",
+    "source": "https://cdn.syndication.twimg.com/tweet-result?id=2097372728223256653&token=53139m999mq",
+    "post": "https://x.com/nealagarwal/status/2097372728223256653",
+    "author": "Neal Agarwal",
+    "handle": "nealagarwal"
+  }
+}

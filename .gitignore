@@ -34,3 +34,8 @@ playwright-report/
 .vercel/
 
 .vercel
+
+# Local fly-brain demo: datasets, environments and run artifacts are not distributed
+/.local/
+__pycache__/
+.pytest_cache/

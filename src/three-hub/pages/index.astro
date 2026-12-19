@@ -1,0 +1,50 @@
+---
+import { worlds, worldCategories, isRecent, worldAuthor, worldPeriod } from '../worlds';
+import '../portal.css';
+const first = worlds[0];
+---
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#030906"/><meta name="description" content="Xで話題になったブラウザの世界へ。3Dの扉を通って、他の誰かがつくった街・自然・ゲーム・創造空間を巡る。"/><title>OTHERWORLD — 扉の先に、別の世界。</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"/></head>
+<body>
+<a class="skip" href="#world-list">世界一覧へスキップ</a>
+<main>
+  <section class="portal" aria-labelledby="portal-title">
+    <div id="scene" aria-label="世界へつながる3Dの扉"><div class="scene-fallback" aria-hidden="true"><div class="fallback-door"></div></div></div>
+    <div class="vignette" aria-hidden="true"></div><div class="scanlines" aria-hidden="true"></div>
+    <header class="portal-header"><a class="wordmark" href="/" aria-label="OTHERWORLD ホーム"><span class="logo" aria-hidden="true">Ⅱ</span>OTHERWORLD<span class="version">/ 01</span></a><nav aria-label="メイン"><a href="#world-list">世界の一覧 <span>↗</span></a><button id="motion" type="button" aria-pressed="false" hidden>動きを止める</button><a href="#about" class="about-link">ABOUT</a></nav></header>
+    <div class="headline"><p class="micro"><span class="live-dot"></span> BETWEEN REALITIES / 世界の交差点</p><h1 id="portal-title">扉の先に、<br/><em>別の世界。</em></h1><p class="lead">誰かの想像が、あなたの行き先になる。<br/>ブラウザで旅する世界と、ここから始まる物語。</p></div>
+    <div class="system-readout" aria-hidden="true"><span>CONNECTION ESTABLISHED</span><span>ORIGIN : THE CONSTRUCT</span><span>DESTINATIONS : {String(worlds.length).padStart(2, '0')}</span><i></i><span>NO DOWNLOAD. JUST ENTER.</span></div>
+    <div class="center-label" aria-hidden="true"><span id="door-number">PORTAL 01</span><span class="small-cross">+</span><span id="door-label">SUMMER AFTERNOON</span></div>
+    <div id="scene-status" class="scene-status" role="status">3Dが表示されない場合も、世界一覧から入れます。</div>
+    <div class="world-info" aria-live="polite" aria-atomic="true">
+      <p class="micro selected-kicker"><span id="selected-category">自然に浸る</span><span id="selected-period">過去に広まった世界</span><span id="visited" hidden>VISITED</span></p>
+      <h2 id="selected-name">{first.name}</h2><p id="selected-description">{first.description}</p>
+      <div class="creator"><span id="selected-author">X / @{first.evidence!.handle}</span><a id="selected-post" href={first.post} title="いいね数は2026-09-28確認時点" target="_blank" rel="noopener noreferrer">X <span id="selected-likes">♥ {first.evidence!.likes.toLocaleString('ja-JP')}</span> ↗</a></div>
+      <div class="peek-row"><button id="peek-world" type="button" hidden>中をのぞく <span>⊕</span></button><span id="preview-status">X投稿のプレビュー画像</span></div>
+      <div class="enter-row"><a id="enter-world" class="enter" href={first.url} target="_blank" rel="noopener noreferrer">世界へ入る <span>↗</span></a><span class="enter-note">別タブで開きます<br/>このハブはそのまま残ります</span></div>
+      <p class="world-controls" id="selected-controls">{first.controls}</p><p id="selected-note" class="world-note">{first.note}</p>
+    </div>
+    <aside id="return-panel" hidden><p class="micro">RETURN TO THE CONSTRUCT</p><strong>おかえりなさい。</strong><p>作品のタブから、同じ扉に戻れます。</p><button id="return-hub" type="button">ハブに戻る ↩</button></aside>
+    <div class="portal-navigation" hidden><button id="previous" type="button" aria-label="前の扉">←</button><div class="portal-dots" aria-label="扉を選択">{worlds.map((w, i) => <button type="button" data-door={i} aria-label={`${i+1}: ${w.name}`} aria-pressed={i === 0 ? 'true' : 'false'}><span>{String(i+1).padStart(2,'0')}</span></button>)}</div><button id="next" type="button" aria-label="次の扉">→</button></div>
+    <div class="bottom-strip"><span id="interaction-hint">← → キー / スワイプで扉を選択 · 同じ扉をもう一度押すと入場</span><span>扉の先は作品の静止画 · 読込不可時はイメージ表示</span><a href="#world-list">SCROLL TO ALL WORLDS ↓</a></div>
+  </section>
+  <section id="world-list" class="catalog" tabindex="-1" aria-labelledby="catalog-title"><div class="catalog-heading"><div><p class="micro">THE DESTINATION INDEX</p><h2 id="catalog-title">次は、どの世界へ。</h2></div><p>技術の名前より、体験したい世界で選ぼう。</p></div>
+    <form id="world-filter" role="search" hidden><label>世界を検索<input id="world-query" type="search" placeholder="自然、街、2D、作者名…"/></label><label>世界の種類<select id="world-category"><option value="all">すべての世界</option>{worldCategories.map(c => <option value={c.id}>{c.label}</option>)}</select></label><label>掲載区分・Xの投稿時期<select id="world-period"><option value="all">すべての掲載</option><option value="recent">最近の投稿（確認日から30日）</option><option value="archive">過去に広まった世界</option><option value="original">オリジナル作品</option><option value="link">指定リンク</option></select></label><button type="reset">クリア</button></form>
+    <div class="catalog-meta"><p id="world-count" role="status">{worlds.length} の世界</p><span>Xのいいね数：2026.09.28 確認時点 / 人気順ではありません</span></div>
+    <div class="world-grid">{worlds.map((w,i) => <article data-world-card={w.id} style={`--world-color:${w.color}`}>
+      <div class="world-art" data-art={w.scene} aria-hidden="true"><div class="mini-door"><i></i><b></b></div><img src={w.preview.url} width={w.preview.width} height={w.preview.height} loading="lazy" alt="" referrerpolicy="no-referrer"/><span class="art-code">WORLD_{String(i+1).padStart(2,'0')}</span><span class="art-word">{w.scene.toUpperCase()}</span></div>
+      <div class="card-content"><div class="card-category"><span>{worldCategories.find(c => c.id === w.category)?.label}</span><span>{w.kind==='x'?(isRecent(w)?'RECENT':'ARCHIVE'):w.kind==='original'?'ORIGINAL':'LINK'}</span></div><h3>{w.name}</h3><p>{w.subtitle}</p><p class="card-description">{w.description}</p><p class="author">{worldAuthor(w)}</p><div class="card-actions"><button type="button" data-select-world={w.id} hidden>この扉へ →</button><a href={w.url} data-visit={w.id} target="_blank" rel="noopener noreferrer">作品を開く ↗</a></div><div class="evidence"><a href={w.post} target="_blank" rel="noopener noreferrer">{w.evidence?<>Xの投稿 ↗ <span>♥ {w.evidence.likes.toLocaleString('ja-JP')}</span></>:<>作品の紹介・出典 ↗</>}</a>{w.evidence?<time datetime={w.evidence.postedAt}>{w.evidence.postedAt.slice(0,10)}</time>:<span>{worldPeriod(w)}</span>}</div><p class="card-note">{w.note}</p></div>
+    </article>)}</div><p id="world-empty" hidden>一致する世界がありません。検索条件を変えてみてください。</p>
+    <noscript><p>JavaScriptが無効なため、一覧の「作品を開く」から世界を訪ねてください。別タブからこのページに戻れます。</p></noscript>
+  </section>
+  <section id="about" class="about-section"><p class="micro">A SMALL DOOR TO A BIGGER INTERNET</p><h2>インターネットは、まだ広い。</h2><p>HTMLから入れる、誰かがつくった世界を集めました。Three.js、Unity、2D、3D。<br/>どの技術で作られたかに関係なく、その先に体験があるものを。</p><details><summary>作品の選び方とXの数値について</summary><p>オリジナル作品・指定リンクは別枠として明記し、Xの数値を付けていません。X確認作品は作者または紹介者のX投稿と、公開された作品URLを確認しています。初回は確認時点で500以上のいいねがある投稿から選定。いいね数はXの公式埋め込み用データで確認した時点の値で、リアルタイムの順位ではありません。「最近」は確認日から30日以内の投稿です。作品は作者のサイトを別タブで開きます。扉には対応するX投稿のプレビュー静止画をXの画像サーバーから表示しています。画像を読み込めない場合は自作のイメージに切り替わります。ライブ映像ではありません。画像全体と出典は「中をのぞく」で確認できます。</p><p>映画『マトリックス』から着想を得た非公式のオリジナル空間です。作品・作者・Xとは提携していません。</p></details><a href="/resources">制作に使えるThree.jsの資料も見る ↗</a></section>
+  <footer><a class="wordmark" href="/">OTHERWORLD</a><span>LEAVE A TAB OPEN. FIND ANOTHER WORLD.</span><a class="company-link" href="https://tsumugiya-it.com/" target="_blank" rel="noopener noreferrer">つむぎや株式会社 ↗</a><a href="#portal-title">ハブへ ↑</a></footer>
+</main>
+<dialog id="preview-dialog" aria-labelledby="preview-title">
+  <div class="preview-heading"><div><p class="micro">A GLIMPSE BEYOND THE DOOR</p><h2 id="preview-title">{first.name}</h2></div><button id="close-preview" type="button" aria-label="プレビューを閉じる">×</button></div>
+  <figure><img id="preview-image" alt={`${first.name}のX投稿のプレビュー画像`} referrerpolicy="no-referrer"/><p id="preview-error" role="status" hidden>画像を読み込めませんでした。下の出典リンクからご覧ください。</p><figcaption><span id="preview-caption">X投稿のプレビュー画像 · 静止画です</span> <a id="preview-credit" href={first.post} target="_blank" rel="noopener noreferrer">{first.preview.credit} ↗</a></figcaption></figure>
+  <div class="preview-footer"><span>この扉の向こうで、体験する。</span><a id="preview-enter" class="enter" href={first.url} target="_blank" rel="noopener noreferrer">世界へ入る ↗</a></div>
+</dialog>
+<script>import '../portal-client';</script>
+</body></html>
