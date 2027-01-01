@@ -19,3 +19,19 @@
     4321 番はメインチェックアウトのプレビューが掴んでいることがあり、その場合は古いビルドを相手にテストしてしまう
 
 Astro のドキュメント: https://docs.astro.build （content collections / i18n / Container API）
+
+## Claude Code・Codex・Antigravity（agy）の共通設定
+
+- 指示の正本はこの `AGENTS.md`。Claude Code 用の `CLAUDE.md` は `@AGENTS.md` の1行に保つ。
+- 3製品で使うスキル・コマンド・役割は `.agents/skills/<name>/SKILL.md` にまとめ、ここだけを編集する。
+- クローンまたはワークツリーごとに、ルートで Python 3.11 以上を使って次を実行する。
+
+  ```sh
+  python tools/ai_harness.py --setup
+  python tools/ai_harness.py --check
+  ```
+
+  `--setup` は Claude Code 用に `.claude/skills` から `.agents/skills` へのリンクを作る
+  （Windows はジャンクション）。リンクはコミットしない。`--check` は読み取り専用。
+  既存の実ディレクトリや異なるリンクがある場合は処理が止まる。中身を確認し、必要なものを退避してから再実行する。
+  ハーネスのテストは `python tools/test_ai_harness.py` で実行する。
