@@ -39,3 +39,6 @@ playwright-report/
 /.local/
 __pycache__/
 .pytest_cache/
+
+# Local Claude Code link to the shared skills
+/.claude/skills
